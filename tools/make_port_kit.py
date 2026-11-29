@@ -508,7 +508,7 @@ def main():
     output=REPO/(KIT_NAME+".zip")
     with zipfile.ZipFile(output,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for file in sorted(KIT.rglob("*")):
-            if file.is_file():
+            if file.is_file() and "__pycache__" not in file.parts and file.suffix!=".pyc":
                 archive.write(file,arcname=str(file.relative_to(ROOT_TMP)).replace("\\","/"))
     with zipfile.ZipFile(output) as archive:
         invalid=archive.testzip()
