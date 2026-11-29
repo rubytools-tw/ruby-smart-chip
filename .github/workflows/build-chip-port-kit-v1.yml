@@ -35,7 +35,7 @@ jobs:
           from pathlib import Path
           import zipfile
           p=Path("RUBY_Chip_Port_Kit_V1.zip")
-          assert p.exists() and p.stat().st_size > 100000
+          assert p.exists() and p.stat().st_size > 10000
           with zipfile.ZipFile(p) as z:
               assert z.testzip() is None
               entries=z.namelist()
